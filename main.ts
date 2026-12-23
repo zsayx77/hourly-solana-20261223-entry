@@ -44,7 +44,7 @@ const MIN_ORDER_FRACTION = 0.005; // never send dust orders
 function exposureFor(breadth: number): number {
   if (breadth >= 0.7) return 0.96;
   if (breadth >= 0.45) return 0.72;
-  return 0.25;
+  return 0.42;
 }
 
 interface SymbolTrack {
