@@ -31,10 +31,10 @@ const OPENING: Record<string, number> = {
 const FIRST_REBALANCE = 12; // bars of history before the first tilt
 const REBALANCE_EVERY = 24; // one tilt per day: turnover is the enemy
 const PICKS = 5; // hold five of seven, equal weight
-const SELL_BAND = 0.12; // only trim a position 12% of equity above target
+const SELL_BAND = 0.10; // only trim a position 12% of equity above target
 const BUY_BAND = 0.08; // only top up a position 8% of equity below target
-const STOP_LOSS = 0.10; // exit a position down 10% from its average cost
-const TRAILING_STOP = 0.12; // or 12% below its highest close since entry
+const STOP_LOSS = 0.07; // exit a position down 7% from its average cost
+const TRAILING_STOP = 0.09; // or 9% below its highest close since entry
 const COOLDOWN_BARS = 24; // a stopped-out symbol sits out a full day
 const MAX_SLIPPAGE_BPS = 200; // generous bound so fills are not rejected
 const MIN_ORDER_FRACTION = 0.005; // never send dust orders
@@ -44,7 +44,7 @@ const MIN_ORDER_FRACTION = 0.005; // never send dust orders
 function exposureFor(breadth: number): number {
   if (breadth >= 0.7) return 0.96;
   if (breadth >= 0.45) return 0.72;
-  return 0.42;
+  return 0.25;
 }
 
 interface SymbolTrack {
